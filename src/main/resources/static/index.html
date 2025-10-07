@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Hỗ Trợ Khách Hàng</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background animated shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Container chính -->
+    <div id="app-container">
+        
+        <!-- Màn hình đăng nhập -->
+        <div id="username-page" class="page active">
+            <div class="username-card glass-effect">
+                <div class="card-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="card-header">
+                    <h2>Chào mừng bạn</h2>
+                    <p>Bắt đầu trò chuyện với đội ngũ hỗ trợ</p>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="username">Tên hiển thị</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <input type="text" 
+                                   id="username" 
+                                   placeholder="Nhập tên của bạn..." 
+                                   maxlength="30"
+                                   autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="is-support">
+                            <span class="slider"></span>
+                            <span class="toggle-label">Tôi là nhân viên hỗ trợ</span>
+                        </label>
+                    </div>
+                    <button id="connect-btn" class="btn btn-primary">
+                        <span>Tham Gia Chat</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Màn hình chat -->
+        <div id="chat-page" class="page">
+            <div class="chat-container glass-effect">
+                
+                <!-- Header -->
+                <div class="chat-header">
+                    <div class="header-left">
+                        <div class="avatar-group">
+                            <div class="avatar">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="status-indicator"></div>
+                        </div>
+                        <div class="header-info">
+                            <h3>Chat Hỗ Trợ</h3>
+                            <p id="online-count">
+                                <span class="pulse-dot"></span>
+                                <span>0 người online</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <button id="disconnect-btn" class="btn-icon" title="Ngắt kết nối">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Danh sách tin nhắn -->
+                <div id="message-area" class="message-area">
+                    <div class="chat-welcome">
+                        <div class="welcome-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h4>Hệ thống chat bảo mật</h4>
+                        <p>Mọi cuộc trò chuyện đều được mã hóa end-to-end</p>
+                    </div>
+                </div>
+
+                <!-- Form gửi tin nhắn -->
+                <div class="message-form">
+                    <div class="input-group">
+                        <button class="btn-emoji" title="Emoji">
+                            😊
+                        </button>
+                        <input type="text" 
+                               id="message-input" 
+                               placeholder="Nhập tin nhắn của bạn..."
+                               autocomplete="off"
+                               maxlength="500">
+                        <button id="send-btn" class="btn-send" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Đang kết nối...</p>
+        </div>
+    </div>
+
+    <!-- Import thư viện -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    
+    <!-- JavaScript chính -->
+    <script src="/js/chat.js"></script>
+</body>
+</html>
